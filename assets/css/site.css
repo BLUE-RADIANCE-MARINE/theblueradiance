@@ -638,8 +638,8 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:650;line-height:1.06;let
 .cta-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .cta-media img{
   width:100%;height:100%;object-fit:cover;
-  animation:ctaDrift 46s var(--ease-loop) infinite alternate;
 }
+.cta-media.in-sight img{animation:ctaDrift 26s var(--ease-loop) infinite alternate}
 @keyframes ctaDrift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
 .cta-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(4,9,15,.95) 28%,rgba(4,9,15,.58))}
 .cta-inner{display:grid;gap:24px;justify-items:start;max-width:740px}
@@ -813,13 +813,15 @@ footer.site-foot{background:var(--deep);color:#fff}
   transition-delay:calc(var(--i,0)*80ms);
 }
 .media-reveal{overflow:hidden}
-.js .media-reveal img{transform:scale(1.08);transition:transform 1.5s var(--ease)}
-.js .media-reveal.in-view img{transform:scale(1)}
+/* The reveal zoom used to live here. It animated the same property as the
+   drift, so the drift always won and it never showed. The drift restarting
+   on entry is the reveal now. */
 /* Framed photography drifts continuously - see the block below. */
 @media (prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none}
   .js .media-reveal img{transform:none}
-  .js .frame img,
+  .js .frame.in-sight img,
+  .cta-media.in-sight img,
   .hero.kenburns .hero-media img,
   .cta-media img{animation:none;transform:none}
   .hero-title .ln > span,.hero-sub,.hero-actions{animation:none}
@@ -994,8 +996,7 @@ footer.site-foot{background:var(--deep);color:#fff}
    so the scale never spills. Inside a .media-reveal the drift waits for
    the reveal transition to land first. Deliberately NOT applied to logos,
    the ISO mark or the profile page scans - drifting a document looks broken. */
-.js .frame img{animation:imgDrift 44s var(--ease-loop) infinite alternate}
-.js .media-reveal .frame img{animation-delay:1.6s}
+.js .frame.in-sight img{animation:imgDrift 22s var(--ease-loop) infinite alternate}
 @keyframes imgDrift{from{transform:scale(1.015)}to{transform:scale(1.075)}}
 
 /* ---------- Shared: phone field (code + number) ---------- */
@@ -1094,6 +1095,12 @@ html,body{overflow-x:hidden;max-width:100%}
 [dir="rtl"] address,
 [dir="rtl"] a[href^="tel:"],
 [dir="rtl"] a[href^="mailto:"]{direction:ltr;unicode-bidi:embed;text-align:right}
+
+/* The skip link parks at left:-9999px. In RTL the scroll origin flips, so
+   that pushes the scrollable width to ~11000px and creates a horizontal
+   scrollbar across every Arabic page. Park it on the other side instead. */
+[dir="rtl"] .skip-link{left:auto;right:-9999px}
+[dir="rtl"] .skip-link:focus{right:0;left:auto}
 
 /* Language switch */
 .lang-switch{

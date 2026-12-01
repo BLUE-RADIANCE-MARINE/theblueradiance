@@ -67,6 +67,23 @@
     revealAll();
   }
 
+  /* ----- Image drift -----
+     The slow zoom only runs while the image is actually on screen, and it
+     restarts every time the image comes back. Without this it played once
+     at page load, so scrolling away and returning showed a frozen frame.
+     Keeping it off-screen-paused also saves compositing work on long pages. */
+  var drifters = document.querySelectorAll('.frame, .cta-media');
+  if (drifters.length && 'IntersectionObserver' in window && !reduceMotion) {
+    var dio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        /* Toggling the class tears the animation down and rebuilds it,
+           which is what makes it start from the beginning again. */
+        entry.target.classList.toggle('in-sight', entry.isIntersecting);
+      });
+    }, { threshold: 0.05 });
+    drifters.forEach(function (el) { dio.observe(el); });
+  }
+
   /* ----- Counters ----- */
   var counters = document.querySelectorAll('[data-count]');
   if (counters.length) {
