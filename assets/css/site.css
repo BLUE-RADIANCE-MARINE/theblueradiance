@@ -29,6 +29,7 @@
   --font-text:'Inter',system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   --ease-io:cubic-bezier(.65,0,.35,1);
+  --ease-loop:cubic-bezier(.45,0,.55,1);
   --nav-h:78px;
   --gut:clamp(20px,4vw,64px);
 }
@@ -260,8 +261,18 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:650;line-height:1.06;let
 }
 .hero-media{position:absolute;inset:0;z-index:-3}
 .hero-media img{width:100%;height:100%;object-fit:cover}
-.hero.kenburns .hero-media img{animation:kenburns 20s var(--ease) both}
-@keyframes kenburns{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero.kenburns .hero-media img{
+  animation:kenburns 13s var(--ease) both,
+            heroDrift 40s var(--ease-loop) 13s infinite alternate;
+  will-change:transform;
+}
+@keyframes kenburns{from{transform:scale(1.15)}to{transform:scale(1.06)}}
+/* Starts exactly where kenburns ends - scale(1.06), no offset - so the
+   handoff at 13s is seamless. All the pan happens on the way out. */
+@keyframes heroDrift{
+  from{transform:scale(1.06) translate3d(0,0,0)}
+  to  {transform:scale(1.14) translate3d(1.4%,-.8%,0)}
+}
 
 .hero-scrim{
   position:absolute;inset:0;z-index:-2;
@@ -624,8 +635,12 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:650;line-height:1.06;let
 /* ---------- CTA band ---------- */
 
 .cta-band{position:relative;color:#fff;overflow:hidden;isolation:isolate}
-.cta-media{position:absolute;inset:0;z-index:-2}
-.cta-media img{width:100%;height:100%;object-fit:cover}
+.cta-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.cta-media img{
+  width:100%;height:100%;object-fit:cover;
+  animation:ctaDrift 46s var(--ease-loop) infinite alternate;
+}
+@keyframes ctaDrift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
 .cta-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(4,9,15,.95) 28%,rgba(4,9,15,.58))}
 .cta-inner{display:grid;gap:24px;justify-items:start;max-width:740px}
 .cta-contact{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:4px}
@@ -800,9 +815,15 @@ footer.site-foot{background:var(--deep);color:#fff}
 .media-reveal{overflow:hidden}
 .js .media-reveal img{transform:scale(1.08);transition:transform 1.5s var(--ease)}
 .js .media-reveal.in-view img{transform:scale(1)}
+/* Drift the frame, not the image, so hover zoom still composes on top. */
+.js .media-reveal.in-view .frame{animation:frameDrift 44s var(--ease-loop) 1.6s infinite alternate}
+@keyframes frameDrift{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none}
   .js .media-reveal img{transform:none}
+  .js .media-reveal.in-view .frame,
+  .hero.kenburns .hero-media img,
+  .cta-media img{animation:none;transform:none}
   .hero-title .ln > span,.hero-sub,.hero-actions{animation:none}
   .scroll-cue i{animation:none}
 }
