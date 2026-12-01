@@ -203,10 +203,16 @@
       statusBox.innerHTML = html;
     };
 
+    /* Status messages come from data-msg-* on the form when present, so the
+       Arabic page can supply its own without forking this file. */
+    var msg = function (key, fallback) {
+      return form.getAttribute('data-msg-' + key) || fallback;
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate()) {
-        say('error', 'Please complete the highlighted fields before sending.');
+        say('error', msg('incomplete', 'Please complete the highlighted fields before sending.'));
         return;
       }
 
@@ -264,19 +270,19 @@
       .then(function (data) {
         if (data && data.success) {
           form.reset();
-          say('success',
+          say('success', msg('sent',
             'Thank you, your inquiry has been sent to our operations team. ' +
-            'We respond around the clock and will be in touch shortly.');
+            'We respond around the clock and will be in touch shortly.'));
         } else {
           throw new Error((data && data.message) || 'Submission rejected');
         }
       })
       .catch(function () {
-        say('error',
+        say('error', msg('failed',
           'We could not send that just now. Please email ' +
           '<a href="mailto:' + INBOX + '">' + INBOX + '</a> or call ' +
           '<a href="tel:+966136633697">+966 13 663 3697</a>, ' +
-          '<a href="' + mailtoHref() + '">open a pre-filled email</a>.');
+          '<a href="' + mailtoHref() + '">open a pre-filled email</a>.'));
       })
       .then(function () {
         if (btn) { btn.disabled = false; }
