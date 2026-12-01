@@ -1,38 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://theblueradiance.com/</loc>
-    <lastmod>2026-08-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/"/>
+    <lastmod>2026-12-01</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://theblueradiance.com/vessel-chartering.html</loc>
-    <lastmod>2026-08-01</lastmod>
+    <loc>https://theblueradiance.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/"/>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/vessel-chartering.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/vessel-chartering.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/vessel-chartering.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/vessel-chartering.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/ar/vessel-chartering.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/vessel-chartering.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/vessel-chartering.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/vessel-chartering.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://theblueradiance.com/vessel-management.html</loc>
-    <lastmod>2026-08-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/vessel-management.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/vessel-management.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/vessel-management.html"/>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://theblueradiance.com/ar/vessel-management.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/vessel-management.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/vessel-management.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/vessel-management.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://theblueradiance.com/services.html</loc>
-    <lastmod>2026-08-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/services.html"/>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://theblueradiance.com/company-profile.html</loc>
-    <lastmod>2026-08-01</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://theblueradiance.com/about.html</loc>
-    <lastmod>2026-08-01</lastmod>
+    <loc>https://theblueradiance.com/ar/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/services.html"/>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://theblueradiance.com/contact.html</loc>
-    <lastmod>2026-08-01</lastmod>
+    <loc>https://theblueradiance.com/company-profile.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/company-profile.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/company-profile.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/company-profile.html"/>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/ar/company-profile.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/company-profile.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/company-profile.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/company-profile.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/about.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/ar/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/about.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/contact.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/ar/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/contact.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/vendor-registration.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>
