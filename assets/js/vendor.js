@@ -170,6 +170,19 @@
     return { ok: !firstBad && !fileErr, firstBad: firstBad, fileErr: fileErr };
   }
 
+  /* ---- Cloudflare Turnstile -------------------------------------------- */
+  var captchaToken = function () {
+    var f = form.querySelector('[name="cf-turnstile-response"]');
+    return f ? f.value : '';
+  };
+  var resetCaptcha = function () {
+    try {
+      if (window.turnstile && typeof window.turnstile.reset === 'function') {
+        window.turnstile.reset();
+      }
+    } catch (err) { /* widget not ready; nothing to reset */ }
+  };
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
@@ -190,6 +203,18 @@
         'Online submission is not available just now. Please email your company profile and ' +
         'documents to <a href="mailto:' + INBOX + '">' + INBOX + '</a> or call ' +
         '<a href="tel:+966136633697">+966 13 663 3697</a>.');
+      return;
+    }
+
+    /* No token yet. The widget is interaction-only, so there is usually nothing
+       on screen to complete: either it is still loading or a blocker has stopped
+       it. Say so plainly rather than letting the server answer 403, which would
+       read as a fault on our side after the applicant has attached documents. */
+    if (!captchaToken()) {
+      say('error',
+        'The security check has not finished yet. Please wait a moment and submit again. ' +
+        'If it keeps happening, email your documents to ' +
+        '<a href="mailto:' + INBOX + '">' + INBOX + '</a>.');
       return;
     }
 
@@ -222,6 +247,16 @@
             'business. Our team will contact you if further information is required.' +
             (data.reference ? '<br><span style="opacity:.8">Reference: ' + data.reference + '</span>' : ''));
           if (statusBox.scrollIntoView) statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (data && data.error === 'captcha') {
+          say('error',
+            'The security check could not be completed. Please reload the page and submit again. ' +
+            'If it keeps happening, email your documents to ' +
+            '<a href="mailto:' + INBOX + '">' + INBOX + '</a>.');
+        } else if (data && data.error === 'rate') {
+          say('error',
+            'Several applications have been submitted from this connection in a short time. ' +
+            'Please try again in a few minutes, or email your documents to ' +
+            '<a href="mailto:' + INBOX + '">' + INBOX + '</a>.');
         } else {
           throw new Error((data && data.message) || 'rejected');
         }
@@ -234,6 +269,9 @@
       .then(function () {
         if (btn) btn.disabled = false;
         if (label) label.textContent = original;
+        /* Tokens are single-use. Without this a second attempt replays a spent
+           token and siteverify answers timeout-or-duplicate. */
+        resetCaptcha();
       });
   });
 })();

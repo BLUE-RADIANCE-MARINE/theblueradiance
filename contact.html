@@ -36,6 +36,7 @@
 
     <script>document.documentElement.className+=' js';</script>
     <link rel="stylesheet" href="assets/css/site.css">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script src="assets/js/site.js" defer></script>
     <script src="assets/js/forms-intl.js" defer></script>
 
@@ -287,6 +288,7 @@
                             <textarea id="f-message" name="message" rows="6" required placeholder="Vessel type, scope, location, dates, whatever you can share."></textarea>
                             <span class="err">Please describe your requirement.</span>
                         </div>
+                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGieBgSLaVmGEJaY" data-theme="light" data-appearance="interaction-only"></div>
                         <div>
                             <button type="submit" class="btn"><span>Send Inquiry</span> <span class="arr">→</span></button>
                         </div>

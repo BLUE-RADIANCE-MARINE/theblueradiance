@@ -209,6 +209,27 @@
       return form.getAttribute('data-msg-' + key) || fallback;
     };
 
+    /* ------------------------------------------------------------------
+       Cloudflare Turnstile.
+
+       The widget injects a hidden input named cf-turnstile-response into the
+       form it sits in, so the token is read from there rather than from a
+       callback. A token is single-use and expires, so the widget is reset
+       after every attempt, successful or not: without that, a second send
+       from the same page replays a spent token and the server rejects it.
+       ------------------------------------------------------------------ */
+    var captchaToken = function () {
+      var f = form.querySelector('[name="cf-turnstile-response"]');
+      return f ? f.value : '';
+    };
+    var resetCaptcha = function () {
+      try {
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset();
+        }
+      } catch (err) { /* widget not ready; nothing to reset */ }
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate()) {
@@ -238,6 +259,18 @@
         return;
       }
 
+      /* No token yet. The widget runs in interaction-only mode, so there is
+         usually nothing on screen to complete: either it is still working or a
+         blocker has stopped it loading. Say so plainly rather than letting the
+         server answer 403, which would look like a fault on our side. */
+      var token = captchaToken();
+      if (!token) {
+        say('error', msg('captcha',
+          'The security check has not finished yet. Please wait a moment and send again. ' +
+          'If it keeps happening, email <a href="mailto:' + INBOX + '">' + INBOX + '</a>.'));
+        return;
+      }
+
       if (btn) { btn.disabled = true; }
       if (label) { label.textContent = 'Sending…'; }
       say('', '');
@@ -254,6 +287,7 @@
           service: val('service'),
           message: val('message'),
           body: buildBody(),
+          turnstileToken: token,
           page: window.location.href,
           submitted: new Date().toISOString()
         })
@@ -273,9 +307,24 @@
           say('success', msg('sent',
             'Thank you, your inquiry has been sent to our operations team. ' +
             'We respond around the clock and will be in touch shortly.'));
-        } else {
-          throw new Error((data && data.message) || 'Submission rejected');
+          return;
         }
+        /* The server distinguishes a failed human check from a flood guard, so
+           the person is told which one it was and what to do about it. Both are
+           recoverable; neither is an outage. */
+        if (data && data.error === 'captcha') {
+          say('error', msg('captcha',
+            'The security check did not go through. Please wait a moment and send again. ' +
+            'If it keeps happening, email <a href="mailto:' + INBOX + '">' + INBOX + '</a>.'));
+          return;
+        }
+        if (data && data.error === 'rate') {
+          say('error', msg('toomany',
+            'That is a few messages in a short time. Please wait a few minutes and try again, ' +
+            'or email <a href="mailto:' + INBOX + '">' + INBOX + '</a> if it is urgent.'));
+          return;
+        }
+        throw new Error((data && data.message) || 'Submission rejected');
       })
       .catch(function () {
         say('error', msg('failed',
@@ -285,6 +334,8 @@
           '<a href="' + mailtoHref() + '">open a pre-filled email</a>.'));
       })
       .then(function () {
+        /* Always issue a fresh token: the one just used is spent either way. */
+        resetCaptcha();
         if (btn) { btn.disabled = false; }
         if (label) { label.textContent = original; }
       });

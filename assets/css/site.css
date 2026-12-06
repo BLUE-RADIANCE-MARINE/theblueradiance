@@ -1110,3 +1110,11 @@ html,body{overflow-x:hidden;max-width:100%}
 }
 .lang-switch:hover{border-color:var(--azure);color:var(--azure)}
 .on-dark .lang-switch,.on-deep .lang-switch{border-color:rgba(255,255,255,.28)}
+
+/* ---- Cloudflare Turnstile ----
+   appearance="interaction-only" keeps the widget invisible unless it
+   actually needs the visitor to do something, so it adds no height to the
+   form in the normal case. These rules only matter on the occasions it
+   does render a challenge. */
+.cf-turnstile:not(:empty){margin:2px 0}
+.cf-turnstile iframe{max-width:100%}

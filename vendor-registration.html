@@ -36,7 +36,7 @@
     <script src="assets/js/site.js" defer></script>
     <script src="assets/js/forms-intl.js" defer></script>
     <script src="assets/js/vendor.js" defer></script>
-    <script src="assets/js/forms-intl.js" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -363,6 +363,12 @@
                             <input type="checkbox" name="consent" required>
                             <span>I confirm the information provided is accurate and I am authorised to submit it on behalf of my company. I understand the information and documents will be used by Blue Radiance Marine Company for vendor evaluation, onboarding and related business purposes, and that submission does not constitute vendor approval or any commitment to award business.</span>
                         </label>
+
+                        <!-- Cloudflare Turnstile. Interaction-only: invisible to real
+                             applicants, shows a challenge only when traffic looks automated.
+                             The hidden cf-turnstile-response input it injects is inside this
+                             form, so FormData picks the token up automatically. -->
+                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGieBgSLaVmGEJaY" data-theme="light" data-appearance="interaction-only"></div>
 
                         <div>
                             <button type="submit" class="btn"><span>Submit Application</span> <span class="arr">&rarr;</span></button>
