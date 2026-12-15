@@ -52,6 +52,33 @@
 
     <script>document.documentElement.className+=' js';</script>
     <link rel="stylesheet" href="assets/css/site.css">
+
+    <!-- ============================================================
+         INTRO CURTAIN
+         This has to run before anything paints, otherwise the hero
+         flashes for a frame before the overlay covers it, which looks
+         worse than having no intro at all. That is why it is inline
+         here rather than in site.js, which is deferred.
+
+         It only ever ADDS a class. With JavaScript off, a reduced-motion
+         preference, or a session that has already seen it, nothing is
+         shown and the page is exactly as it was.
+         ============================================================ -->
+    <style>
+      #intro{display:none}
+      html.intro-on #intro{display:grid}
+    </style>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem('br-intro') === '1') return;
+          if (window.matchMedia &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          document.documentElement.className += ' intro-on';
+        } catch (err) { /* storage blocked: skip the intro, never block the page */ }
+      })();
+    </script>
+
     <script src="assets/js/site.js" defer></script>
 
     <script type="application/ld+json">
@@ -125,6 +152,19 @@
 </head>
 
 <body>
+
+<!-- Decorative only: the real page heading lives in <main>. aria-hidden keeps
+     it out of the accessibility tree so a screen reader goes straight to the
+     content, and it is removed from the DOM once it has played. -->
+<div id="intro" aria-hidden="true">
+    <div class="intro-in">
+        <img class="intro-mark" src="images/logo-mark.png" alt="" width="256" height="256">
+        <div class="intro-name">Blue Radiance</div>
+        <div class="intro-sub">Marine Company</div>
+        <div class="intro-rule"></div>
+    </div>
+</div>
+
 
     <a class="skip-link" href="#main">Skip to content</a>
 
@@ -532,6 +572,7 @@
             <div class="foot-bar">
                 <span>© 2026 Blue Radiance Marine Company. All rights reserved.</span>
                 <span><a class="foot-iso" href="about.html#certifications">ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018 Certified</a></span>
+                <span><a class="foot-privacy" href="privacy.html">Privacy &amp; Cookies</a></span>
                 <span class="coords">CR 7052455537 · Al Khobar · 26.3618°N 50.1950°E</span>
             </div>
         </div>

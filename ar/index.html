@@ -30,6 +30,33 @@
 
     <link rel="preload" as="image" href="../images/hero-offshore-vessel.jpg" imagesrcset="../images/hero-offshore-vessel-sm.jpg 1000w, ../images/hero-offshore-vessel.jpg 2000w" imagesizes="100vw">
     <link rel="stylesheet" href="../assets/css/site.css">
+
+    <!-- ============================================================
+         INTRO CURTAIN
+         This has to run before anything paints, otherwise the hero
+         flashes for a frame before the overlay covers it, which looks
+         worse than having no intro at all. That is why it is inline
+         here rather than in site.js, which is deferred.
+
+         It only ever ADDS a class. With JavaScript off, a reduced-motion
+         preference, or a session that has already seen it, nothing is
+         shown and the page is exactly as it was.
+         ============================================================ -->
+    <style>
+      #intro{display:none}
+      html.intro-on #intro{display:grid}
+    </style>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem('br-intro') === '1') return;
+          if (window.matchMedia &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          document.documentElement.className += ' intro-on';
+        } catch (err) { /* storage blocked: skip the intro, never block the page */ }
+      })();
+    </script>
+
     <script>document.documentElement.className+=' js';</script>
     <script src="../assets/js/site.js" defer></script>
 
@@ -55,6 +82,17 @@
 </head>
 
 <body>
+
+<!-- زخرفي فقط: العنوان الفعلي للصفحة داخل <main>. -->
+<div id="intro" aria-hidden="true">
+    <div class="intro-in">
+        <img class="intro-mark" src="../images/logo-mark.png" alt="" width="256" height="256">
+        <div class="intro-name">Blue Radiance</div>
+        <div class="intro-sub">شركة بلوو راديانس مارين</div>
+        <div class="intro-rule"></div>
+    </div>
+</div>
+
 
     <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
@@ -433,6 +471,7 @@
             <div class="foot-bar">
                 <span>© ٢٠٢٦ شركة بلوو راديانس مارين. جميع الحقوق محفوظة.</span>
                 <span><a class="foot-iso" href="about.html#certifications">حاصلة على ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018</a></span>
+                <span><a class="foot-privacy" href="privacy.html">Privacy &amp; Cookies</a></span>
                 <span class="coords">س.ت ٧٠٥٢٤٥٥٥٣٧ · الخبر · ٢٦.٣٦١٨° ش · ٥٠.١٩٥٠° ق</span>
             </div>
         </div>

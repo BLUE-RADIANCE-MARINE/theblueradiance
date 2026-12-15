@@ -345,4 +345,154 @@
       if (e.target.matches('[required]')) setInvalid(e.target, false);
     });
   }
+
+  /* ======================================================================
+     Intro curtain
+     ----------------------------------------------------------------------
+     The overlay is shown by the inline script in the page head, before
+     anything paints, so there is no flash of the hero underneath. All this
+     does is let the visitor out early and remember that they have seen it.
+
+     The CSS dismisses the overlay on its own, so none of this is load
+     bearing: if this file never arrives the curtain still lifts.
+     ====================================================================== */
+  var intro = document.getElementById('intro');
+  if (intro) {
+    try { sessionStorage.setItem('br-intro', '1'); } catch (err) { /* private mode */ }
+
+    var closeIntro = function () {
+      if (intro.classList.contains('is-done')) return;
+      intro.classList.add('is-done');
+      window.setTimeout(function () {
+        document.documentElement.classList.remove('intro-on');
+        if (intro.parentNode) intro.parentNode.removeChild(intro);
+      }, 420);
+    };
+
+    /* Any sign of intent skips it. Nobody should have to wait out an
+       animation to read the page. */
+    intro.addEventListener('click', closeIntro);
+    window.addEventListener('keydown', closeIntro, { once: true });
+    window.addEventListener('wheel', closeIntro, { once: true, passive: true });
+    window.addEventListener('touchstart', closeIntro, { once: true, passive: true });
+
+    /* Matches the CSS: 2.05s delay plus a 0.72s fade. */
+    window.setTimeout(function () {
+      document.documentElement.classList.remove('intro-on');
+      if (intro.parentNode) intro.parentNode.removeChild(intro);
+    }, 2850);
+  }
+
+  /* ======================================================================
+     Cookie consent, gating analytics
+     ----------------------------------------------------------------------
+     Nothing is loaded and no cookie is set until the visitor accepts. That
+     is the whole point of the banner: declining has to actually mean
+     something, or the notice is decoration.
+
+     ANALYTICS_ID is empty until a Google Analytics property exists. While
+     it is empty the site genuinely sets no cookies, so the banner is not
+     shown at all rather than making a claim that is not true.
+     ====================================================================== */
+  var ANALYTICS_ID = 'G-9LV09CSE43';            /* e.g. 'G-XXXXXXXXXX' */
+  var CONSENT_KEY = 'br-consent';
+  var CONSENT_VERSION = '1';
+
+  var readConsent = function () {
+    try {
+      var raw = localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      /* A choice made against an older notice is not a choice about this
+         one, so ask again when the notice changes. */
+      return parsed && parsed.v === CONSENT_VERSION ? parsed : null;
+    } catch (err) { return null; }
+  };
+  var writeConsent = function (granted) {
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({
+        v: CONSENT_VERSION, granted: granted, at: new Date().toISOString()
+      }));
+    } catch (err) { /* storage blocked; the banner simply returns next visit */ }
+  };
+
+  var loadAnalytics = function () {
+    if (!ANALYTICS_ID || window.__brAnalytics) return;
+    window.__brAnalytics = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    /* No advertising signals: this is traffic measurement, nothing more. */
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied',
+      ad_personalization: 'denied', analytics_storage: 'granted'
+    });
+    gtag('config', ANALYTICS_ID, { anonymize_ip: true });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_ID);
+    document.head.appendChild(s);
+  };
+
+  var COPY = {
+    en: {
+      head: 'Cookies',
+      body: 'We would like to set analytics cookies to understand which pages are read and how visitors reach us. Nothing is set unless you accept, and we do not use cookies for advertising. See our <a href="{p}">Privacy &amp; Cookies</a> notice.',
+      ok: 'Accept', no: 'Decline'
+    },
+    ar: {
+      head: 'ملفات تعريف الارتباط',
+      body: 'نود استخدام ملفات تعريف ارتباط تحليلية لمعرفة الصفحات التي تُقرأ وكيفية وصول الزوار إلينا. لا يتم تعيين أي ملف ما لم توافقوا، ولا نستخدمها لأغراض إعلانية. اطّلعوا على <a href="{p}">إشعار الخصوصية وملفات تعريف الارتباط</a>.',
+      ok: 'أوافق', no: 'أرفض'
+    }
+  };
+
+  var showBanner = function () {
+    var isAr = document.documentElement.lang === 'ar';
+    var t = isAr ? COPY.ar : COPY.en;
+    /* Arabic pages live one directory down, so the notice is a sibling. */
+    var policy = isAr ? 'privacy.html' : 'privacy.html';
+
+    var box = document.createElement('aside');
+    box.className = 'ck';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-live', 'polite');
+    box.setAttribute('aria-label', t.head);
+    box.innerHTML =
+      '<div class="ck-h">' + t.head + '</div>' +
+      '<p class="ck-t">' + t.body.replace('{p}', policy) + '</p>' +
+      '<div class="ck-btns">' +
+        '<button type="button" class="ck-btn ck-ok">' + t.ok + '</button>' +
+        '<button type="button" class="ck-btn ck-no">' + t.no + '</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    window.requestAnimationFrame(function () { box.classList.add('is-in'); });
+
+    var close = function () {
+      box.classList.remove('is-in');
+      window.setTimeout(function () {
+        if (box.parentNode) box.parentNode.removeChild(box);
+      }, 460);
+    };
+    box.querySelector('.ck-ok').addEventListener('click', function () {
+      writeConsent(true); loadAnalytics(); close();
+    });
+    box.querySelector('.ck-no').addEventListener('click', function () {
+      writeConsent(false); close();
+    });
+  };
+
+  if (ANALYTICS_ID) {
+    var choice = readConsent();
+    if (choice && choice.granted) loadAnalytics();
+    else if (!choice) showBanner();
+  }
+
+  /* Lets the privacy page offer a way to change the decision later, which
+     consent is not valid without. */
+  window.brResetConsent = function () {
+    try { localStorage.removeItem(CONSENT_KEY); } catch (err) {}
+    window.location.reload();
+  };
 })();

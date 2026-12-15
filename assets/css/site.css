@@ -1026,6 +1026,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .certs-scope strong{color:var(--text);font-weight:600}
 @media (max-width:760px){.certs-grid{grid-template-columns:minmax(0,1fr)}}
 .foot-iso{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.foot-privacy{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 
 /* ============================================================
    ARABIC / RIGHT-TO-LEFT
@@ -1118,3 +1119,119 @@ html,body{overflow-x:hidden;max-width:100%}
    does render a challenge. */
 .cf-turnstile:not(:empty){margin:2px 0}
 .cf-turnstile iframe{max-width:100%}
+
+/* ==========================================================================
+   Intro curtain (homepages only)
+   --------------------------------------------------------------------------
+   The overlay is display:none by default and only shown when the inline
+   head script adds .intro-on to <html>. That ordering matters: with no
+   JavaScript, a stale session flag or reduced-motion preference, nothing is
+   ever drawn and the page behaves exactly as it did before.
+
+   It also dismisses itself in pure CSS. If site.js fails to load the
+   animation still ends on opacity:0 / visibility:hidden, so a broken script
+   can never leave a visitor staring at a blank navy screen.
+   ========================================================================== */
+#intro{
+  position:fixed;inset:0;z-index:9999;display:none;
+  place-items:center;background:var(--navy);
+  /* paint over the scrollbar area too, so nothing shows through */
+  overflow:hidden;
+}
+html.intro-on #intro{
+  display:grid;
+  animation:introOut .72s var(--ease) 2.05s forwards;
+}
+/* A faint radial lift so the flat navy does not read as a dead screen. */
+#intro::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 38%,rgba(46,139,255,.16),transparent 62%);
+  opacity:0;animation:introGlow 1.5s var(--ease) .1s forwards;
+}
+.intro-in{
+  position:relative;display:grid;justify-items:center;gap:18px;
+  padding:0 24px;text-align:center;
+}
+.intro-mark{
+  width:clamp(78px,11vw,116px);height:auto;
+  opacity:0;transform:scale(.94);
+  animation:introMark .85s var(--ease) .05s forwards;
+}
+.intro-name{
+  font-family:var(--font-display);font-weight:700;color:var(--white);
+  font-size:clamp(1.05rem,2.5vw,1.6rem);line-height:1.1;
+  letter-spacing:.26em;text-transform:uppercase;
+  /* letter-spacing eases in, which reads as the name settling into place */
+  opacity:0;animation:introName .9s var(--ease) .38s forwards;
+}
+.intro-sub{
+  font-family:var(--font-text);font-weight:500;
+  font-size:clamp(.6rem,1.1vw,.7rem);letter-spacing:.34em;text-transform:uppercase;
+  color:var(--azure-lt);opacity:0;
+  animation:introSub .8s var(--ease) .62s forwards;
+}
+.intro-rule{
+  width:min(180px,42vw);height:1px;background:var(--azure);
+  transform:scaleX(0);transform-origin:50% 50%;
+  animation:introRule .9s var(--ease) .78s forwards;
+}
+@keyframes introMark{to{opacity:1;transform:scale(1)}}
+@keyframes introName{from{letter-spacing:.42em}to{opacity:1;letter-spacing:.26em}}
+@keyframes introSub{to{opacity:1}}
+@keyframes introRule{to{transform:scaleX(1)}}
+@keyframes introGlow{to{opacity:1}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+
+/* Dismissed early by a tap, a key or a scroll: skip straight to the fade. */
+html.intro-on #intro.is-done{animation:introOut .4s var(--ease) forwards}
+
+/* RTL: the name is Latin on both sites, so only the rule needs no change.
+   Arabic subtitle keeps normal spacing, letter-spacing breaks Arabic shaping. */
+[dir="rtl"] .intro-sub{letter-spacing:normal;font-family:var(--font-text)}
+
+@media (prefers-reduced-motion:reduce){
+  html.intro-on #intro{display:none}
+}
+
+/* ==========================================================================
+   Cookie consent
+   --------------------------------------------------------------------------
+   Built by site.js only when an analytics ID is configured, so the notice
+   can never claim the site uses cookies that it does not actually set.
+   ========================================================================== */
+.ck{
+  position:fixed;z-index:9000;left:var(--gut);right:var(--gut);bottom:clamp(16px,3vw,28px);
+  max-width:520px;background:var(--navy);color:var(--fog);
+  border:1px solid rgba(230,238,246,.14);border-radius:4px;
+  padding:clamp(18px,2.4vw,24px);
+  box-shadow:0 18px 50px rgba(4,9,15,.42);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+[dir="rtl"] .ck{margin-left:auto}
+.ck.is-in{opacity:1;transform:none}
+.ck-h{
+  font-family:var(--font-display);font-weight:700;color:var(--white);
+  font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;
+}
+[dir="rtl"] .ck-h{letter-spacing:normal}
+.ck-t{font-size:.86rem;line-height:1.55;margin-bottom:16px}
+.ck-t a{color:var(--azure-lt);text-decoration:underline;text-underline-offset:2px}
+.ck-t a:hover{color:var(--white)}
+.ck-btns{display:flex;flex-wrap:wrap;gap:10px}
+.ck-btn{
+  font-family:var(--font-text);font-size:.8rem;font-weight:600;letter-spacing:.02em;
+  padding:9px 18px;border-radius:2px;border:1px solid transparent;cursor:pointer;
+  transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease);
+}
+.ck-ok{background:var(--azure);color:var(--white)}
+.ck-ok:hover{background:var(--azure-lt);color:var(--navy)}
+.ck-no{background:transparent;color:var(--fog);border-color:rgba(230,238,246,.28)}
+.ck-no:hover{border-color:var(--azure-lt);color:var(--white)}
+@media (max-width:560px){
+  .ck{left:12px;right:12px;bottom:12px}
+  .ck-btns .ck-btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .ck{transition:none}
+}

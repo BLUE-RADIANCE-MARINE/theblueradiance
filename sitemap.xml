@@ -118,4 +118,20 @@
     <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://theblueradiance.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/privacy.html"/>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://theblueradiance.com/ar/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theblueradiance.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://theblueradiance.com/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theblueradiance.com/privacy.html"/>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.2</priority>
+  </url>
 </urlset>
