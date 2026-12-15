@@ -121,13 +121,23 @@
   if (form) {
     var statusBox = document.getElementById('formStatus');
 
-    /* Pre-select service when arriving from a service page (?service=…) */
+    /* Pre-select service when arriving from a service page (?service=…).
+       Links carry a slug, vessel-chartering, so the address bar does not show
+       the %20 that a space becomes. Both sides are slugged before comparing,
+       which means the older ?service=Vessel%20Chartering links still work:
+       they are already out in sent email and indexed pages. */
+    var slug = function (v) {
+      return String(v).toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    };
     var params = new URLSearchParams(window.location.search);
     var svc = params.get('service');
     var select = form.querySelector('select[name="service"]');
     if (svc && select) {
+      var want = slug(svc);
       Array.prototype.forEach.call(select.options, function (opt) {
-        if (opt.value.toLowerCase() === svc.toLowerCase()) select.value = opt.value;
+        if (opt.value && slug(opt.value) === want) select.value = opt.value;
       });
     }
 
