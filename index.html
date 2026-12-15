@@ -65,8 +65,25 @@
          shown and the page is exactly as it was.
          ============================================================ -->
     <style>
+      /* Everything load bearing lives here, not in site.css. A visitor
+         arriving with a cached stylesheet from before this change would
+         otherwise get the markup with none of its layout: a giant logo and
+         two lines of raw text shoved above the page. The overlay must be
+         able to cover the page, and to take itself away again, with no
+         external CSS at all. */
       #intro{display:none}
-      html.intro-on #intro{display:grid}
+      html.intro-on #intro{
+        display:grid;place-items:center;
+        position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;
+        background:#0B1626;overflow:hidden;
+        animation:introOut .72s cubic-bezier(.16,1,.3,1) 2.05s forwards;
+      }
+      html.intro-on #intro .intro-in{
+        display:grid;justify-items:center;gap:18px;
+        padding:0 24px;text-align:center;position:relative;
+      }
+      html.intro-on #intro .intro-mark{width:clamp(78px,11vw,116px);height:auto}
+      @keyframes introOut{to{opacity:0;visibility:hidden}}
     </style>
     <script>
       (function () {
