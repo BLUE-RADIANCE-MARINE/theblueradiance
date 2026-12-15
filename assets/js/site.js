@@ -451,8 +451,9 @@
   var showBanner = function () {
     var isAr = document.documentElement.lang === 'ar';
     var t = isAr ? COPY.ar : COPY.en;
-    /* Arabic pages live one directory down, so the notice is a sibling. */
-    var policy = isAr ? 'privacy.html' : 'privacy.html';
+    /* The notice is a sibling in both directories, so one relative path
+       serves the English page and the Arabic one. */
+    var policy = 'privacy';
 
     var box = document.createElement('aside');
     box.className = 'ck';
